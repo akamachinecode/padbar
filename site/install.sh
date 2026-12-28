@@ -68,13 +68,14 @@ if [ -z "$new" ]; then
     tag=$(curl -fsSLI -o /dev/null -w '%{url_effective}' "https://github.com/$repo/releases/latest" | sed -n 's|.*/releases/tag/||p')
     [ -n "$tag" ] || die "could not find the latest release"
   fi
-  zip="Padbar-${tag#v}.zip"
   base="https://github.com/$repo/releases/download/$tag"
   say "Downloading Padbar $tag"
-  curl -fsSL -o "$tmp/$zip" "$base/$zip" || die "download failed: $base/$zip"
-  curl -fsSL -o "$tmp/checksums.txt" "$base/checksums.txt" || die "could not download checksums.txt"
+  curl -fsSL -o "$tmp/checksums.txt" "$base/checksums.txt" || die "download failed: $base/checksums.txt"
+  # "checksum  file". The first release had its version in the name.
+  zip=$(awk '$2 ~ /^Padbar[-.0-9]*zip$/ { print $2; exit }' "$tmp/checksums.txt")
+  [ -n "$zip" ] || die "checksums.txt does not list the app"
   expected=$(awk -v f="$zip" '$2 == f { print $1 }' "$tmp/checksums.txt")
-  [ -n "$expected" ] || die "$zip is not listed in checksums.txt"
+  curl -fsSL -o "$tmp/$zip" "$base/$zip" || die "download failed: $base/$zip"
   [ "$expected" = "$(shasum -a 256 "$tmp/$zip" | cut -d' ' -f1)" ] || die "checksum mismatch for $zip"
   say "Checksum OK"
   ditto -x -k "$tmp/$zip" "$tmp"
