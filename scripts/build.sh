@@ -14,7 +14,12 @@ swift build -c release --product Padbar
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp "$(swift build -c release --show-bin-path)/Padbar" "$app/Contents/MacOS/padbar"
-cp -R assets/icon.icns Resources/en.lproj Resources/es.lproj "$app/Contents/Resources/"
+cp -R Resources/en.lproj Resources/es.lproj "$app/Contents/Resources/"
+# The icon opens in Icon Composer. This gives Assets.car, with its light, dark, clear and tinted
+# versions, and Padbar.icns for the places that do not know about them.
+xcrun actool assets/Padbar.icon --compile "$app/Contents/Resources" --app-icon Padbar --platform macosx \
+  --minimum-deployment-target 26.0 --output-partial-info-plist build/icon.plist --errors --warnings >/dev/null
+test -f "$app/Contents/Resources/Assets.car"
 sed "s/VERSION/$version/" Resources/Info.plist > "$app/Contents/Info.plist"
 plutil -lint -s "$app/Contents/Info.plist"
 

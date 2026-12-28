@@ -14,6 +14,7 @@ Native Swift and SwiftUI, macOS 26 or later, Apple silicon, no dependencies, no 
 - `Sources/CTrackpad`: the private APIs, in C, loaded with `dlopen`. When one is missing the function returns false.
 - `Sources/PadbarKit`: what touches the system. `Controller` joins everything; `HUD` and `Tile` draw the panel; `Editor/` is the editor; `AppList` reads tabs, chats and folders through accessibility.
 - `Resources`: `en.lproj/config.json` and `es.lproj/config.json` are the first config of a new user. They must be equal except for `name` and `label`, and be exactly what the editor would write.
+- `assets/Padbar.icon`: the icon, a bar and a trackpad that make a P. It opens in Icon Composer, which comes with Xcode. The one in the menu bar is drawn in `Agent.swift`.
 - `site`: the website (GitHub Pages). `scripts/site/build.mjs` makes `site/docs/` and `site/images/` from `docs/`; they are not committed.
 - `swift build`, `swift test`. `scripts/build.sh` makes `build/Padbar.app`, `scripts/install.sh` installs it.
 - `version.txt`, `CHANGELOG.md` and `.release-please-manifest.json` belong to release-please. Do not edit them.
