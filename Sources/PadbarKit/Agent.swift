@@ -87,16 +87,16 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func help() { NSWorkspace.shared.open(Padbar.site.appendingPathComponent("docs/")) }
     @objc private func quit() { NSApp.terminate(nil) }
 
-    /// The trackpad with a slider and two buttons.
+    /// The bar and the pad of the icon, which make a P. The edges fall on whole points to be sharp on
+    /// a display that is not Retina.
     static let icon: NSImage = {
-        let image = NSImage(size: NSSize(width: 18, height: 14), flipped: false) { _ in
+        let image = NSImage(size: NSSize(width: 18, height: 16), flipped: false) { _ in
             NSColor.black.set()
-            let edge = NSBezierPath(roundedRect: NSRect(x: 0.75, y: 0.75, width: 16.5, height: 12.5), xRadius: 3, yRadius: 3)
-            edge.lineWidth = 1.5
-            edge.stroke()
-            for part in [NSRect(x: 3.5, y: 3.5, width: 3, height: 7), NSRect(x: 8.5, y: 3.5, width: 6, height: 2.75), NSRect(x: 8.5, y: 7.75, width: 6, height: 2.75)] {
-                NSBezierPath(roundedRect: part, xRadius: 1, yRadius: 1).fill()
-            }
+            NSBezierPath(roundedRect: NSRect(x: 1, y: 1, width: 4, height: 14), xRadius: 2, yRadius: 2).fill()
+            let pad = NSBezierPath(roundedRect: NSRect(x: 7.75, y: 6.75, width: 9.5, height: 7.5), xRadius: 2.5, yRadius: 2.5)
+            pad.lineWidth = 1.5
+            pad.stroke()
+            NSBezierPath(ovalIn: NSRect(x: 11, y: 9, width: 3, height: 3)).fill()
             return true
         }
         image.isTemplate = true

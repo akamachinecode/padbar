@@ -79,14 +79,14 @@ function page(guide, { up, content, sections, title }) {
   <title>${title} · Padbar</title>
   <meta name="description" content="${guide.about}">
   <link rel="canonical" href="https://akamachinecode.github.io/padbar/docs/${address(guide)}">
-  <link rel="icon" type="image/svg+xml" href="${home}icon.svg">
+  <link rel="icon" type="image/png" href="${home}images/icon.png">
   <script src="${home}theme.js"></script>
   <link rel="stylesheet" href="${home}style.css">
 </head>
 <body class="docs">
   <a class="skip" href="#content">Skip to the guide</a>
   <header class="top">
-    <a class="brand" href="${home}"><img src="${home}icon.svg" alt="" width="28" height="28">Padbar</a>
+    <a class="brand" href="${home}"><img src="${home}images/icon.png" alt="" width="28" height="28">Padbar</a>
     <nav aria-label="Main">
       <a href="${up || './'}" aria-current="true">Docs</a>
       <a href="${repo}">GitHub</a>
@@ -115,7 +115,6 @@ ${content}
 
 await rm(join(site, 'docs'), { recursive: true, force: true })
 await cp(join(root, 'docs', 'images'), join(site, 'images'), { recursive: true })
-await cp(join(root, 'assets', 'icon.svg'), join(site, 'icon.svg'))
 for (const guide of guides) {
   const folder = join(site, 'docs', address(guide))
   await mkdir(folder, { recursive: true })

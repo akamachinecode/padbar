@@ -4,7 +4,6 @@ dist/
 node_modules/
 /site/docs/
 /site/images/
-/site/icon.svg
 .DS_Store
 .env
 .env.*
