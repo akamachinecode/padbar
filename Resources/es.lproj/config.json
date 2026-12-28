@@ -1,0 +1,187 @@
+{
+  "hold": "rightCmd",
+  "holdDelay": 0.15,
+  "latch": true,
+  "haptics": 0.6,
+  "view": "panel",
+  "width": 560,
+  "layout": [
+    "brightness  song    song    song    song    volume",
+    "brightness  song    song    song    song    volume",
+    "brightness  warmth  warmth  warmth  warmth  volume",
+    "brightness  mic     output  output  output  volume"
+  ],
+  "controls": {
+    "brightness": { "slider": "screens", "label": "Brillo", "icon": "sun.max.fill", "color": "yellow" },
+    "song": { "slider": "track", "label": "Canción", "icon": "music.note" },
+    "volume": { "slider": "volume", "label": "Volumen", "icon": "speaker.wave.2.fill", "color": "blue" },
+    "warmth": { "slider": "warmth", "label": "Calidez", "icon": "sun.horizon.fill", "color": "orange" },
+    "mic": { "button": { "toggle": "micMute" }, "label": "Micro", "icon": "mic.fill" },
+    "output": { "choose": "output", "every": 12, "label": "Salida", "icon": "hifispeaker.fill" }
+  },
+  "pages": [
+    {
+      "name": "Navegador",
+      "apps": ["com.apple.Safari", "com.google.Chrome", "org.mozilla.firefox", "com.microsoft.edgemac", "com.brave.Browser", "com.vivaldi.Vivaldi", "net.imput.helium", "com.ardia.browser", "app.zen-browser.zen"],
+      "layout": [
+        "brightness  tabs    tabs    tabs    tabs    volume",
+        "brightness  tabs    tabs    tabs    tabs    volume",
+        "brightness  song    song    song    song    volume",
+        "brightness  warmth  warmth  warmth  warmth  volume",
+        "brightness  mic     output  output  output  volume"
+      ],
+      "controls": {
+        "tabs": { "choose": "tabs", "every": 12, "label": "Pestañas", "icon": "rectangle.on.rectangle" }
+      }
+    },
+    {
+      "name": "Slack",
+      "apps": ["com.tinyspeck.slackmacgap"],
+      "layout": [
+        "brightness  channels  channels  channels  channels  volume",
+        "brightness  channels  channels  channels  channels  volume",
+        "brightness  song      song      song      song      volume",
+        "brightness  input     input     input     input     volume",
+        "brightness  mic       output    output    output    volume"
+      ],
+      "controls": {
+        "channels": { "choose": "list", "every": 8, "label": "Canales", "icon": "number" },
+        "input": { "choose": "input", "every": 12, "label": "Micrófono", "icon": "mic.fill" }
+      }
+    },
+    {
+      "name": "Teams",
+      "apps": ["com.microsoft.teams2"],
+      "layout": [
+        "brightness  chats   chats   chats   chats   volume",
+        "brightness  chats   chats   chats   chats   volume",
+        "brightness  camera  camera  hand    hand    volume",
+        "brightness  input   input   input   input   volume",
+        "brightness  mic     output  output  output  volume"
+      ],
+      "controls": {
+        "chats": { "choose": "list", "every": 8, "label": "Chats", "icon": "bubble.left.and.bubble.right.fill" },
+        "camera": { "button": { "keys": "cmd+shift+o" }, "label": "Cámara", "icon": "video.fill" },
+        "hand": { "button": { "keys": "cmd+shift+k" }, "label": "Mano", "icon": "hand.raised.fill" },
+        "input": { "choose": "input", "every": 12, "label": "Micrófono", "icon": "mic.fill" }
+      }
+    },
+    {
+      "name": "Outlook",
+      "apps": ["com.microsoft.Outlook"],
+      "layout": [
+        "brightness  folders  folders  folders  folders  volume",
+        "brightness  folders  folders  folders  folders  volume",
+        "brightness  song     song     song     song     volume",
+        "brightness  warmth   warmth   warmth   warmth   volume",
+        "brightness  mic      output   output   output   volume"
+      ],
+      "controls": {
+        "folders": { "choose": "list", "every": 8, "label": "Carpetas", "icon": "tray.full.fill" }
+      }
+    },
+    {
+      "name": "Notion",
+      "apps": ["notion.id"],
+      "layout": [
+        "brightness  tabs    tabs    tabs    tabs    volume",
+        "brightness  tabs    tabs    tabs    tabs    volume",
+        "brightness  song    song    song    song    volume",
+        "brightness  warmth  warmth  warmth  warmth  volume",
+        "brightness  mic     output  output  output  volume"
+      ],
+      "controls": {
+        "tabs": { "choose": "list", "every": 8, "label": "Pestañas", "icon": "doc.text.fill" }
+      }
+    },
+    {
+      "name": "Calendario",
+      "apps": ["com.apple.iCal"],
+      "layout": [
+        "brightness  dates   dates   dates   today   volume",
+        "brightness  day     week    month   year    volume",
+        "brightness  song    song    song    song    volume",
+        "brightness  warmth  warmth  warmth  warmth  volume",
+        "brightness  mic     output  output  output  volume"
+      ],
+      "controls": {
+        "dates": { "steps": { "back": { "keys": "cmd+left" }, "forward": { "keys": "cmd+right" } }, "every": 12, "label": "Fechas", "icon": "calendar" },
+        "today": { "button": { "keys": "cmd+t" }, "label": "Hoy", "icon": "smallcircle.filled.circle" },
+        "day": { "button": { "keys": "cmd+1" }, "label": "Día", "icon": "1.square" },
+        "week": { "button": { "keys": "cmd+2" }, "label": "Semana", "icon": "7.square" },
+        "month": { "button": { "keys": "cmd+3" }, "label": "Mes", "icon": "30.square" },
+        "year": { "button": { "keys": "cmd+4" }, "label": "Año", "icon": "square.grid.3x3" }
+      }
+    },
+    {
+      "name": "Recordatorios",
+      "apps": ["com.apple.reminders"],
+      "layout": [
+        "brightness  lists   lists   lists   lists   volume",
+        "brightness  lists   lists   lists   lists   volume",
+        "brightness  song    song    song    song    volume",
+        "brightness  warmth  warmth  warmth  warmth  volume",
+        "brightness  mic     output  output  output  volume"
+      ],
+      "controls": {
+        "lists": { "choose": "list", "every": 8, "label": "Listas", "icon": "checklist" }
+      }
+    },
+    {
+      "name": "Claude",
+      "apps": ["com.anthropic.claudefordesktop"],
+      "layout": [
+        "brightness  chats   chats   chats   chats   volume",
+        "brightness  chats   chats   chats   chats   volume",
+        "brightness  song    song    song    song    volume",
+        "brightness  warmth  warmth  warmth  warmth  volume",
+        "brightness  mic     output  output  output  volume"
+      ],
+      "controls": {
+        "chats": { "choose": "list", "every": 8, "label": "Chats", "icon": "bubble.left.fill" }
+      }
+    },
+    {
+      "name": "T3 Code",
+      "apps": ["com.t3tools.t3code"],
+      "layout": [
+        "brightness  threads  threads  threads  threads  volume",
+        "brightness  threads  threads  threads  threads  volume",
+        "brightness  song     song     song     song     volume",
+        "brightness  warmth   warmth   warmth   warmth   volume",
+        "brightness  mic      output   output   output   volume"
+      ],
+      "controls": {
+        "threads": { "choose": "list", "every": 8, "label": "Hilos", "icon": "bubble.left.and.text.bubble.right.fill" }
+      }
+    },
+    {
+      "name": "Rex",
+      "apps": ["com.superlogical.rex"],
+      "layout": [
+        "brightness  sessions  sessions  sessions  sessions  volume",
+        "brightness  sessions  sessions  sessions  sessions  volume",
+        "brightness  song      song      song      song      volume",
+        "brightness  warmth    warmth    warmth    warmth    volume",
+        "brightness  mic       output    output    output    volume"
+      ],
+      "controls": {
+        "sessions": { "choose": "list", "every": 8, "label": "Sesiones", "icon": "terminal.fill" }
+      }
+    },
+    {
+      "name": "Portplane",
+      "apps": ["dev.portplane.app"],
+      "layout": [
+        "brightness  servers  servers  servers  servers  volume",
+        "brightness  servers  servers  servers  servers  volume",
+        "brightness  song     song     song     song     volume",
+        "brightness  warmth   warmth   warmth   warmth   volume",
+        "brightness  mic      output   output   output   volume"
+      ],
+      "controls": {
+        "servers": { "choose": "list", "every": 8, "label": "Servidores", "icon": "server.rack" }
+      }
+    }
+  ]
+}
