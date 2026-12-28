@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Padbar: hold a key and your trackpad becomes the controls</title>
+  <meta name="description" content="A free and open-source Mac app. Hold the right ⌘ and the trackpad moves the brightness of every display, the volume, what is playing, and the tabs and chats of the app in front.">
+  <meta property="og:title" content="Padbar">
+  <meta property="og:description" content="Hold a key and your trackpad becomes the controls. Free and open source, for the Mac.">
+  <meta property="og:image" content="https://akamachinecode.github.io/padbar/images/link.jpg">
+  <meta property="og:url" content="https://akamachinecode.github.io/padbar/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://akamachinecode.github.io/padbar/">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" type="module"></script>
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="top">
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="28" height="28">Padbar</a>
+    <nav aria-label="Main">
+      <a href="docs/">Docs</a>
+      <a href="https://github.com/akamachinecode/padbar">GitHub</a>
+      <button type="button" class="theme" aria-label="Theme"></button>
+      <a class="button small" href="#download">Download</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <h1>Hold a key. Your trackpad becomes the controls.</h1>
+      <p class="lede">Brightness, volume, what is playing, your tabs and chats, all under one finger. Let go of the key and it is a trackpad again.</p>
+      <p class="actions">
+        <a class="button" data-download href="https://github.com/akamachinecode/padbar/releases/latest">Download for Mac</a>
+        <a class="button quiet" href="https://github.com/akamachinecode/padbar">See the code</a>
+      </p>
+      <p class="fine"><span data-version>Free and open source</span> · macOS 26 or later · Apple silicon</p>
+    </section>
+
+    <section class="desk" aria-label="Try the panel">
+      <div class="screen">
+        <div class="panel" id="panel">
+          <div class="tile tall" data-slider="brightness" style="--at: 1 / 1 / 5 / 2">
+            <i class="fill"></i><output></output>
+            <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.8v2.8M12 19.4v2.8M1.8 12h2.8M19.4 12h2.8M4.8 4.8l2 2M17.2 17.2l2 2M19.2 4.8l-2 2M6.8 17.2l-2 2"/></svg>
+          </div>
+          <div class="tile song" data-slider="song" style="--at: 1 / 2 / 3 / 6">
+            <strong>Slow Sunday</strong><span>The Paper Boats</span>
+            <div class="time"><time>1:24</time><i class="track"><i></i></i><time>−2:17</time></div>
+            <div class="buttons">
+              <button type="button" tabindex="-1" data-press="previous" aria-label="Previous"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M14 2v16L2 10zM26 2v16l-12-8z"/></svg></button>
+              <button type="button" tabindex="-1" data-press="play" aria-label="Pause"><svg class="pause" viewBox="0 0 20 24" aria-hidden="true"><path d="M3 2h5v20H3zM12 2h5v20h-5z"/></svg><svg class="play" viewBox="0 0 20 24" aria-hidden="true"><path d="M3 2l15 10L3 22z"/></svg></button>
+              <button type="button" tabindex="-1" data-press="next" aria-label="Next"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M2 2l12 8L2 18zM14 2l12 8-12 8z"/></svg></button>
+            </div>
+          </div>
+          <div class="tile wide" data-slider="warmth" style="--at: 3 / 2 / 4 / 6">
+            <i class="fill"></i>
+            <svg class="icon warm" viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M7 16a5 5 0 0 1 10 0z"/><path d="M2 19.5h20M12 5v2.6M3.4 12.6l2.4 1M20.6 12.6l-2.4 1M6 7.6l1.7 1.9M18 7.6l-1.7 1.9"/></svg>
+            <b>Warmth</b><output></output>
+          </div>
+          <div class="tile mic" data-press="mic" style="--at: 4 / 2 / 5 / 3">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect class="solid" x="8.5" y="2" width="7" height="12" rx="3.5"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/><path class="off" d="M4 3l16 18"/></svg>
+            <small>Mic</small>
+          </div>
+          <div class="tile output" data-choose="output" style="--at: 4 / 3 / 5 / 6">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5V15H4z"/><path d="M1.5 18.5h21"/></svg>
+            <span><small>Output</small><b>MacBook Pro Speakers</b></span>
+            <svg class="arrows" viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1.5L1.5 6 6 10.5M14 1.5L18.5 6 14 10.5"/></svg>
+          </div>
+          <div class="tile tall" data-slider="volume" style="--at: 1 / 6 / 5 / 7">
+            <i class="fill"></i><output></output>
+            <svg class="icon loud" viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M2 9h4l6-5v16l-6-5H2z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.4 6.2a8.2 8.2 0 0 1 0 11.6"/></svg>
+          </div>
+          <i class="finger"></i>
+        </div>
+      </div>
+      <div class="base">
+        <button type="button" class="key" id="key"><span>⌘</span><span>command</span></button>
+        <div class="trackpad" id="trackpad"><i class="finger"></i><p>Slide here</p></div>
+      </div>
+      <p class="hint">Slide on the trackpad, or on the panel. On a Mac, hold the right <kbd>⌘</kbd> and use the arrows.</p>
+    </section>
+
+    <section class="story">
+      <div class="words">
+        <h2>It knows which app is in front</h2>
+        <p>In the browser you see your tabs. In Slack, your channels. In a call, the camera and the button to raise your hand. Slide to the one you want and let go.</p>
+        <div class="tabs" role="tablist" aria-label="Examples">
+          <button type="button" role="tab" id="tab-browser" aria-controls="shot" aria-selected="true" data-shot="browser" data-alt="The panel in a browser: three tabs in small pictures over the controls for what is playing, warmth, microphone and output">Browser</button>
+          <button type="button" role="tab" id="tab-list" aria-controls="shot" aria-selected="false" tabindex="-1" data-shot="list" data-alt="The panel in T3 Code: a list of threads with their project">Threads</button>
+          <button type="button" role="tab" id="tab-teams" aria-controls="shot" aria-selected="false" tabindex="-1" data-shot="teams" data-alt="The panel in Microsoft Teams: a list of chats, and buttons for the camera and to raise your hand">Teams</button>
+        </div>
+        <p class="fine">Also Outlook, Notion, Calendar, Reminders, Claude and more. <a href="docs/use/#a-page-for-each-app">See all of them</a></p>
+      </div>
+      <figure id="shot" role="tabpanel" aria-labelledby="tab-browser">
+        <img class="for-light" src="images/browser-light.webp" width="1240" height="836" loading="lazy" alt="The panel in a browser: three tabs in small pictures over the controls for what is playing, warmth, microphone and output">
+        <img class="for-dark" src="images/browser-dark.webp" width="1240" height="836" loading="lazy" alt="The panel in a browser: three tabs in small pictures over the controls for what is playing, warmth, microphone and output">
+      </figure>
+    </section>
+
+    <section class="facts">
+      <h2>Made for the things a keyboard does badly</h2>
+      <dl>
+        <div><dt>Every display at once</dt><dd>One slider for all of them, external ones too. The one you keep dimmer stays dimmer.</dd></div>
+        <div><dt>As fine as you need</dt><dd>A slider follows how far you move, so a touch never makes it jump. Move away from it to go slower.</dd></div>
+        <div><dt>Any point of any video</dt><dd>What is playing in any app, with pause, next and a bar that jumps where you want.</dd></div>
+        <div><dt>You feel it</dt><dd>The trackpad taps your finger at each step and at each end, so you do not need to look.</dd></div>
+      </dl>
+    </section>
+
+    <section class="closed">
+      <div class="words">
+        <h2>Laptop closed? Use your keyboard and mouse</h2>
+        <p>With external displays the trackpad may be out of reach. Hold the same key and the same panel answers to what you have at hand.</p>
+      </div>
+      <table>
+        <tbody>
+          <tr><th scope="row"><kbd>↑</kbd> <kbd>↓</kbd> or the wheel</th><td>change the volume, or the last control you used</td></tr>
+          <tr><th scope="row"><kbd>←</kbd> <kbd>→</kbd></th><td>go to another control</td></tr>
+          <tr><th scope="row">Mouse</th><td>point, click and drag, like a finger</td></tr>
+          <tr><th scope="row"><kbd>Escape</kbd></th><td>leave everything as it was</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="editor">
+      <h2>Move it all around</h2>
+      <p>Drag the controls, stretch them, and add more from the gallery: a shortcut, a command, an app, a shape you draw. Everything ends up in one readable file. <a href="docs/customise/">Change the controls</a></p>
+      <figure>
+        <img class="for-light" src="images/editor-light.webp" width="2080" height="1384" loading="lazy" alt="The editor: pages for each app at the left, the panel in the middle, and the name, icon and colour of the selected control at the right">
+        <img class="for-dark" src="images/editor-dark.webp" width="2080" height="1384" loading="lazy" alt="The editor: pages for each app at the left, the panel in the middle, and the name, icon and colour of the selected control at the right">
+      </figure>
+    </section>
+
+    <section class="private">
+      <h2>It never connects to the internet</h2>
+      <p>No accounts, no telemetry, no update check. To notice the key it needs a permission that macOS guards closely, so the code is open for you to read. The names of your tabs and chats stay in memory. <a href="docs/how-it-works/#privacy">What it does with its permissions</a></p>
+    </section>
+
+    <section class="download" id="download">
+      <h2>Download Padbar</h2>
+      <p class="fine"><span data-version>The latest release</span> · macOS 26 or later · Apple silicon · English and Spanish</p>
+      <div class="ways">
+        <div>
+          <h3>In the terminal</h3>
+          <p>The quickest way, and also how you update.</p>
+          <div class="command"><code>curl -fsSL https://akamachinecode.github.io/padbar/install.sh | sh</code><button type="button" data-copy>Copy</button></div>
+          <p class="fine">It checks the download and puts it in Applications. <a href="https://github.com/akamachinecode/padbar/blob/main/site/install.sh">Read the script</a></p>
+        </div>
+        <div>
+          <h3>Disk image</h3>
+          <p>Drag it to Applications. Padbar is not notarized by Apple, so the first time you have to go to <b>System Settings › Privacy &amp; Security</b> and choose <b>Open Anyway</b>.</p>
+          <a class="button" data-download href="https://github.com/akamachinecode/padbar/releases/latest">Download</a>
+        </div>
+      </div>
+      <p class="fine">Then allow Padbar in the window that opens. <a href="docs/#allow-it">Help with the first steps</a> · <a href="docs/#verify-a-download">Verify a download</a> · <a href="https://github.com/akamachinecode/padbar/releases">All versions</a></p>
+    </section>
+  </main>
+
+  <footer class="end">
+    <p>Padbar is free and open source, under <a href="https://github.com/akamachinecode/padbar/blob/main/LICENSE">Apache-2.0</a>. It is not made by Apple.</p>
+    <nav aria-label="More"><a href="docs/">Docs</a><a href="https://github.com/akamachinecode/padbar/discussions">Discussions</a><a href="https://github.com/akamachinecode/padbar/issues">Issues</a><a href="https://github.com/akamachinecode/padbar/blob/main/CHANGELOG.md">Changelog</a></nav>
+  </footer>
+</body>
+</html>

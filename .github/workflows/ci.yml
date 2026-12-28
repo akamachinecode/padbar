@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Tests
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: swift build --build-tests
+      - run: swift test --skip-build
+
+  app:
+    name: App and installer
+    # The same steps as a release, without publishing.
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: scripts/build.sh
+      - run: scripts/package.sh
+      - name: The disk image has the app, sealed
+        run: |
+          folder=$(mktemp -d)
+          hdiutil attach -quiet -nobrowse -readonly -mountpoint "$folder" dist/*.dmg
+          codesign --verify --deep --strict --verbose=2 "$folder/Padbar.app"
+          "$folder/Padbar.app/Contents/MacOS/padbar" version
+          test "$(readlink "$folder/Applications")" = /Applications
+          hdiutil detach -quiet "$folder"
+      - name: Install, update and remove
+        run: |
+          PADBAR_APP="$PWD/build/Padbar.app" sh site/install.sh
+          sleep 3
+          pgrep -f "/Applications/Padbar.app/Contents/MacOS/padbar$"
+          test -f ~/.config/padbar/config.json
+          /Applications/Padbar.app/Contents/MacOS/padbar check
+          PADBAR_APP="$PWD/build/Padbar.app" sh site/install.sh
+          sleep 3
+          test "$(pgrep -f "/Applications/Padbar.app/Contents/MacOS/padbar$" | wc -l)" -eq 1
+          cat ~/Library/Logs/padbar.log
+          sh site/install.sh --remove
+          test ! -e /Applications/Padbar.app
+          ! pgrep -f "/Padbar.app/Contents/MacOS/padbar$"
+          test -f ~/.config/padbar/config.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Padbar
+          path: dist
+          retention-days: 7
+
+  scripts:
+    name: Scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: shellcheck scripts/*.sh site/install.sh
+
+  conventions:
+    name: PR conventions
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: amannn/action-semantic-pull-request@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Every commit is signed off (DCO)
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          missing=0
+          for sha in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            author=$(git show -s --format='%an <%ae>' "$sha")
+            case "$author" in *"[bot]"*) continue ;; esac
+            if ! git show -s --format=%B "$sha" | grep -qiF "Signed-off-by: $author"; then
+              echo "::error::Commit $sha is not signed off by its author ($author). Use 'git commit -s'."
+              missing=1
+            fi
+          done
+          exit $missing

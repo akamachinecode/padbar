@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions, ideas and pages for your apps
+    url: https://github.com/akamachinecode/padbar/discussions
+    about: Ask, discuss and share in GitHub Discussions
