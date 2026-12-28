@@ -7,9 +7,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 app=build/Padbar.app
-version="$(tr -d '[:space:]' < version.txt)"
-dmg="dist/Padbar-$version.dmg"
-zip="dist/Padbar-$version.zip"
+# Without the version, so that releases/latest/download/Padbar.dmg is always the last one.
+dmg=dist/Padbar.dmg
+zip=dist/Padbar.zip
 
 rm -rf dist
 mkdir -p dist

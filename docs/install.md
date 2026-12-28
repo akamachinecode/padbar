@@ -12,7 +12,7 @@ It downloads the [latest release](https://github.com/akamachinecode/padbar/relea
 
 ## From the disk image
 
-1. Download `Padbar-x.y.z.dmg` from the [latest release](https://github.com/akamachinecode/padbar/releases/latest), open it and drag Padbar to Applications.
+1. Download [Padbar.dmg](https://github.com/akamachinecode/padbar/releases/latest/download/Padbar.dmg), open it and drag Padbar to Applications.
 2. Open Padbar. macOS says that it could not check it, because it is not notarized by Apple. Close that message.
 3. Go to **System Settings › Privacy & Security**, scroll down and choose **Open Anyway**.
 
@@ -70,7 +70,7 @@ Or quit it from its icon in the menu bar and drag it to the Trash. Your controls
 Each release has a `checksums.txt`, and GitHub signs a proof that its files were built from this repository by its public workflow. With the [GitHub CLI](https://cli.github.com):
 
 ```sh
-gh attestation verify Padbar-*.dmg --repo akamachinecode/padbar
+gh attestation verify Padbar.dmg --repo akamachinecode/padbar
 ```
 
 ## Build it yourself

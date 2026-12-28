@@ -1,14 +1,10 @@
-// The download buttons go straight to the file of the latest release. Without this, or if GitHub does
-// not answer, they go to its page.
-const site = 'https://api.github.com/repos/akamachinecode/padbar/releases/latest'
+// Says which version the download buttons give. GitHub does not always answer, and the buttons do not
+// need it.
 try {
-  const answer = await fetch(site, { headers: { accept: 'application/vnd.github+json' } })
+  const answer = await fetch('https://api.github.com/repos/akamachinecode/padbar/releases/latest', { headers: { accept: 'application/vnd.github+json' } })
   if (answer.ok) {
-    const release = await answer.json(), image = release.assets.find(({ name }) => name.endsWith('.dmg'))
-    if (image) {
-      for (const link of document.querySelectorAll('[data-download]')) link.href = image.browser_download_url
-      for (const text of document.querySelectorAll('[data-version]')) text.textContent = `Version ${release.tag_name.replace(/^v/, '')}, ${(image.size / 1e6).toFixed(1)} MB`
-    }
+    const { tag_name, assets } = await answer.json(), image = assets.find(({ name }) => name.endsWith('.dmg'))
+    if (image) for (const text of document.querySelectorAll('[data-version]')) text.textContent = `Version ${tag_name.replace(/^v/, '')}, ${(image.size / 1e6).toFixed(1)} MB`
   }
 } catch {}
 
